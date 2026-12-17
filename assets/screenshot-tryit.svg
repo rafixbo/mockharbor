@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="MockHarbor try-it UI demo render">
+  <rect width="1200" height="750" fill="#0b1220"/>
+  <rect width="1200" height="54" fill="#0f1e33"/>
+  <circle cx="30" cy="27" r="7" fill="#f87171"/><circle cx="56" cy="27" r="7" fill="#fbbf24"/><circle cx="82" cy="27" r="7" fill="#34d399"/>
+  <rect x="120" y="13" width="560" height="28" rx="14" fill="#1e293b"/>
+  <text x="142" y="32" font-family="Consolas, Menlo, monospace" font-size="15" fill="#94a3b8">localhost:4340/try &#8212; MockHarbor (demo render)</text>
+  <rect x="0" y="54" width="218" height="696" fill="#0d1626"/>
+  <text x="28" y="108" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="25" font-weight="800" fill="#f8fafc">Mock<tspan fill="#2dd4bf">Harbor</tspan></text>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94a3b8">
+    <text x="34" y="165">Dashboard</text><text x="34" y="216">Routes</text>
+    <text x="34" y="258">Collections</text><text x="34" y="300">Scenarios</text>
+    <text x="34" y="342">Webhooks</text><text x="34" y="384">Journal</text>
+    <text x="34" y="426">Assertions</text><text x="34" y="468">Projects</text>
+    <rect x="16" y="486" width="186" height="42" rx="10" fill="#134e4a"/>
+    <text x="34" y="514" fill="#5eead4" font-weight="700">Try it</text>
+  </g>
+  <text x="258" y="116" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Try it</text>
+  <text x="258" y="146" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94a3b8">Send a request to your mock and inspect the response and journal entry.</text>
+  <rect x="258" y="176" width="110" height="50" rx="12" fill="#134e4a"/>
+  <text x="288" y="208" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#5eead4">GET</text>
+  <rect x="382" y="176" width="620" height="50" rx="12" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="406" y="208" font-family="Consolas, Menlo, monospace" font-size="18" fill="#f1f5f9">http://localhost:4340/mock/users/42?plan=pro</text>
+  <rect x="1016" y="176" width="138" height="50" rx="12" fill="#0d9488"/>
+  <text x="1058" y="208" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0fdfa">Send</text>
+  <rect x="258" y="252" width="438" height="300" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="284" y="292" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Request</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="16" fill="#cbd5e1">
+    <text x="284" y="334">accept: application/json</text>
+    <text x="284" y="366">x-request-id: demo-1</text>
+    <text x="284" y="420" fill="#64748b">// route template</text>
+    <text x="284" y="452">{</text>
+    <text x="308" y="484">"id": "{{param.id}}",</text>
+    <text x="308" y="516">"plan": "{{query.plan}}"</text>
+    <text x="284" y="548">}</text>
+  </g>
+  <rect x="716" y="252" width="438" height="300" rx="16" fill="#0f2a2e" stroke="#134e4a"/>
+  <text x="742" y="292" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Response</text>
+  <rect x="1046" y="268" width="82" height="34" rx="17" fill="#134e4a"/>
+  <text x="1066" y="290" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#34d399">200 OK</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="16" fill="#ccfbf1">
+    <text x="742" y="334">{</text>
+    <text x="766" y="366">"id": "42",</text>
+    <text x="766" y="398">"name": "Ada Lovelace",</text>
+    <text x="766" y="430">"plan": "pro",</text>
+    <text x="766" y="462">"requestId": "9f2c&#8230;",</text>
+    <text x="766" y="494">"servedAt": "2026-12-17T&#8230;"</text>
+    <text x="742" y="526">}</text>
+  </g>
+  <rect x="258" y="582" width="896" height="118" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="284" y="622" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">Journal entry</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="16">
+    <text x="284" y="658" fill="#34d399">GET</text>
+    <text x="340" y="658" fill="#cbd5e1">/mock/users/42?plan=pro</text>
+    <text x="760" y="658" fill="#94a3b8">matched /users/:id</text>
+    <text x="1020" y="658" fill="#94a3b8">3 ms</text>
+  </g>
+  <text x="284" y="688" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" fill="#64748b">Replay &#183; Export HAR &#183; Create assertion from this request</text>
+</svg>

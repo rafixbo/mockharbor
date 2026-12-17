@@ -1,0 +1,36 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { Store } = require('../src/store');
+const { createServer } = require('../src/server');
+
+async function boot(t, seed = true) {
+  const store = new Store(null, seed);
+  const server = createServer({ store });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  return { store, base: `http://127.0.0.1:${server.address().port}` };
+}
+const j = async (res) => JSON.parse(await res.text());
+
+test('health endpoint', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/api/health'); assert.equal(r.status, 200); const b = await j(r); assert.equal(b.service, 'mockharbor'); assert.equal(b.ok, true); });
+test('seeded mock user route', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/users/7'); assert.equal(r.status, 200); assert.match(await r.text(), /7/); });
+test('mock 404 json', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/unknown-xyz'); assert.equal(r.status, 404); });
+test('cors preflight', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/users/1', { method: 'OPTIONS', headers: { Origin: 'http://x.test', 'Access-Control-Request-Method': 'GET' } }); assert.ok([200, 204].includes(r.status)); assert.ok(r.headers.get('access-control-allow-origin')); });
+test('create route then hit it', async (t) => { const { base } = await boot(t, false); const c = await fetch(base + '/api/routes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'hi', method: 'GET', path: '/hi/:name', status: 200, body: { hello: '{{param.name}}' } }) }); assert.ok([200, 201].includes(c.status)); const r = await fetch(base + '/mock/hi/rafi'); assert.deepEqual(await j(r), { hello: 'rafi' }); });
+test('list routes', async (t) => { const { base } = await boot(t); const b = await j(await fetch(base + '/api/routes')); assert.ok((Array.isArray(b) ? b : b.routes).length >= 5); });
+test('delete route', async (t) => { const { base } = await boot(t); const b = await j(await fetch(base + '/api/routes')); const list = Array.isArray(b) ? b : b.routes; const d = await fetch(base + '/api/routes/' + list[0].id, { method: 'DELETE' }); assert.ok([200, 204].includes(d.status)); });
+test('journal records mock hits', async (t) => { const { base } = await boot(t); await fetch(base + '/mock/users/3'); const b = await j(await fetch(base + '/api/journal')); const list = Array.isArray(b) ? b : b.journal; assert.ok(list.length >= 1); });
+test('collection CRUD over http', async (t) => { const { base } = await boot(t); const list = await j(await fetch(base + '/mock/collections/products')); assert.ok(list.length >= 1); const c = await fetch(base + '/mock/collections/products', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Lamp', price: 12 }) }); assert.equal(c.status, 201); });
+test('webhook capture over http', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/hook/payments', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ event: 'paid' }) }); assert.equal(r.status, 200); const b = await j(await fetch(base + '/api/captures')); assert.ok((Array.isArray(b) ? b : b.captures).length >= 1); });
+test('openapi import endpoint', async (t) => { const { base } = await boot(t, false); const spec = { openapi: '3.0.0', info: { title: 'T', version: '1' }, paths: { '/ping': { get: { responses: { '200': { description: 'ok', content: { 'application/json': { example: { pong: true } } } } } } } } }; const r = await fetch(base + '/api/import/openapi', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ spec }) }); assert.ok([200, 201].includes(r.status)); assert.equal((await fetch(base + '/mock/ping')).status, 200); });
+test('export postman + har', async (t) => { const { base } = await boot(t); await fetch(base + '/mock/users/1'); const p = await j(await fetch(base + '/api/export?format=postman')); assert.ok(p.info); const h = await j(await fetch(base + '/api/export?format=har')); assert.equal(h.log.version, '1.2'); });
+test('assert endpoint', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/api/assert', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ checks: [{ name: 'user', method: 'GET', path: '/users/1', expectStatus: 200 }] }) }); const b = await j(r); assert.equal(b.passed, 1); });
+test('stats endpoint', async (t) => { const { base } = await boot(t); const b = await j(await fetch(base + '/api/stats')); assert.ok(typeof b === 'object'); });
+test('static index served', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/'); assert.equal(r.status, 200); assert.match(await r.text(), /MockHarbor/i); });
+test('invalid json body 400', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/api/routes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad' }); assert.equal(r.status, 400); });
+test('token flow protects api', async (t) => { const { base } = await boot(t); const c = await j(await fetch(base + '/api/tokens', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'ci', role: 'viewer' }) })); assert.ok(c.token); const denied = await fetch(base + '/api/routes'); assert.equal(denied.status, 401); const ok = await fetch(base + '/api/routes', { headers: { authorization: 'Bearer ' + c.token } }); assert.equal(ok.status, 200); const write = await fetch(base + '/api/routes', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + c.token }, body: JSON.stringify({ method: 'GET', path: '/x' }) }); assert.equal(write.status, 403); });
+test('backup + restore', async (t) => { const { base } = await boot(t); const b = await j(await fetch(base + '/api/backup', { method: 'POST' })); const state = b.state || b; assert.ok(state.routes); const r = await fetch(base + '/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ state }) }); assert.equal(r.status, 200); });
+test('audit log has entries after mutation', async (t) => { const { base } = await boot(t, false); await fetch(base + '/api/routes', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ method: 'GET', path: '/a' }) }); const b = await j(await fetch(base + '/api/audit')); assert.ok((Array.isArray(b) ? b : b.audit).length >= 1); });
+test('sse stream over http', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/events'); assert.equal(r.status, 200); assert.match(r.headers.get('content-type') || '', /text\/event-stream/); const text = await r.text(); assert.match(text, /data:/); });
+test('graphql mock over http', async (t) => { const { base } = await boot(t); const r = await fetch(base + '/mock/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ operationName: 'GetUser', variables: { id: '5' } }) }); assert.equal(r.status, 200); assert.match(await r.text(), /5/); });

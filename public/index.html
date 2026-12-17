@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MockHarbor — Self-hosted API mocking &amp; webhook sandbox</title>
+<meta name="description" content="MockHarbor is a self-hosted API mocking and webhook sandbox: mock REST, GraphQL and SSE endpoints, simulate latency, errors and scenarios, capture webhooks, journal every request, and assert contracts. No account — your data stays yours.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MockHarbor">
+<meta property="og:title" content="MockHarbor — Self-hosted API mocking &amp; webhook sandbox">
+<meta property="og:description" content="Mock REST, GraphQL and SSE, simulate latency and failures, capture webhooks, and assert contracts. Self-hosted, no account, your data stays yours.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MockHarbor — Self-hosted API mocking &amp; webhook sandbox">
+<meta name="twitter:description" content="Mock REST, GraphQL and SSE, capture webhooks, journal requests, and assert contracts. Self-hosted and private by design.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Apply persisted theme before first paint to avoid a flash. */
+try {
+  var t = localStorage.getItem('mockharbor-theme');
+  if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+} catch (e) { /* storage unavailable: keep dark default */ }
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <img class="brand-mark" src="icon.svg" alt="" width="40" height="40">
+      <div class="brand-text">
+        <strong>MockHarbor</strong>
+        <span>API mocking sandbox</span>
+      </div>
+    </div>
+    <div class="mode-badge" id="mode-badge" role="status" aria-live="polite">
+      <span class="mode-dot" aria-hidden="true"></span>
+      <span id="mode-label">Detecting mode…</span>
+    </div>
+    <nav class="nav" id="nav" aria-label="Views">
+      <button type="button" class="nav-item is-active" data-view="dashboard" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="nav-item" data-view="routes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V8a3 3 0 0 1 3-3h8M13 2l4 3-4 3M19 5v11a3 3 0 0 1-3 3H8m3 3-4-3 4-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 1)"/></svg>
+        <span>Routes</span><span class="nav-count" id="count-routes"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="tryit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Try it</span>
+      </button>
+      <button type="button" class="nav-item" data-view="collections">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Collections</span><span class="nav-count" id="count-collections"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="journal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6zM9 8h7M9 12h7M9 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Journal</span><span class="nav-count" id="count-journal"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="webhooks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.2V15a5 5 0 0 0 5 5M7 15a5 5 0 0 0 10 0M7 15l-2.4 2.6M17 15l2.4 2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Webhooks</span><span class="nav-count" id="count-captures"></span>
+      </button>
+      <button type="button" class="nav-item" data-view="assertions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Assertions</span>
+      </button>
+      <button type="button" class="nav-item" data-view="importexport">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Import / Export</span>
+      </button>
+      <button type="button" class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <button type="button" class="btn btn-ghost btn-block" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="theme-label">Light theme</span>
+      </button>
+      <p class="sidebar-note">Self-hosted. No account.<br>Your mocks, your harbor.</p>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div>
+        <h1 id="view-title">Dashboard</h1>
+        <p id="view-subtitle">Your mock harbor at a glance.</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="topbar-mode">…</span>
+        <button type="button" class="btn btn-primary" id="quick-new-route">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          New route
+        </button>
+      </div>
+    </header>
+    <main id="main" class="main" tabindex="-1">
+      <div class="state-card" id="boot-state" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Opening the harbor…</p>
+      </div>
+      <section id="view" aria-live="off"></section>
+    </main>
+    <footer class="footer">
+      <span>MockHarbor — mock APIs and capture webhooks without sending data to a third party.</span>
+      <span class="footer-mono" id="footer-base"></span>
+    </footer>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+<noscript>
+  <div style="padding:24px;font-family:system-ui,sans-serif">
+    <h2>MockHarbor needs JavaScript</h2>
+    <p>The dashboard and the in-browser demo run entirely in your browser. Enable JavaScript, or call the mock API directly, for example <code>curl /mock/users/42</code> on a self-hosted server.</p>
+  </div>
+</noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

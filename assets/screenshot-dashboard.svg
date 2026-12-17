@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="MockHarbor dashboard UI demo render">
+  <rect width="1200" height="750" fill="#0b1220"/>
+  <rect width="1200" height="54" fill="#0f1e33"/>
+  <circle cx="30" cy="27" r="7" fill="#f87171"/><circle cx="56" cy="27" r="7" fill="#fbbf24"/><circle cx="82" cy="27" r="7" fill="#34d399"/>
+  <rect x="120" y="13" width="520" height="28" rx="14" fill="#1e293b"/>
+  <text x="142" y="32" font-family="Consolas, Menlo, monospace" font-size="15" fill="#94a3b8">localhost:4340 &#8212; MockHarbor dashboard (demo render)</text>
+  <rect x="0" y="54" width="218" height="696" fill="#0d1626"/>
+  <text x="28" y="108" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="25" font-weight="800" fill="#f8fafc">Mock<tspan fill="#2dd4bf">Harbor</tspan></text>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94a3b8">
+    <rect x="16" y="138" width="186" height="42" rx="10" fill="#134e4a"/>
+    <text x="34" y="165" fill="#5eead4" font-weight="700">Dashboard</text>
+    <text x="34" y="216">Routes</text><text x="34" y="258">Collections</text>
+    <text x="34" y="300">Scenarios</text><text x="34" y="342">Webhooks</text>
+    <text x="34" y="384">Journal</text><text x="34" y="426">Assertions</text>
+    <text x="34" y="468">Projects</text><text x="34" y="510">Settings</text>
+  </g>
+  <circle cx="40" cy="676" r="7" fill="#34d399"/>
+  <text x="58" y="682" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" fill="#94a3b8">Server healthy &#183; :4340</text>
+  <text x="258" y="116" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Dashboard</text>
+  <text x="258" y="146" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94a3b8">Your sandbox at a glance &#8212; mocks under /mock/*, admin under /api/*</text>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="258" y="176" width="206" height="118" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+    <text x="282" y="214" font-size="15" fill="#94a3b8">ROUTES</text>
+    <text x="282" y="262" font-size="42" font-weight="800" fill="#2dd4bf">24</text>
+    <rect x="488" y="176" width="206" height="118" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+    <text x="512" y="214" font-size="15" fill="#94a3b8">REQUESTS TODAY</text>
+    <text x="512" y="262" font-size="42" font-weight="800" fill="#818cf8">1,284</text>
+    <rect x="718" y="176" width="206" height="118" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+    <text x="742" y="214" font-size="15" fill="#94a3b8">WEBHOOKS</text>
+    <text x="742" y="262" font-size="42" font-weight="800" fill="#2dd4bf">37</text>
+    <rect x="948" y="176" width="206" height="118" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+    <text x="972" y="214" font-size="15" fill="#94a3b8">ASSERTIONS</text>
+    <text x="972" y="262" font-size="42" font-weight="800" fill="#34d399">9/9</text>
+  </g>
+  <rect x="258" y="326" width="572" height="300" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="284" y="366" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Requests per hour</text>
+  <polyline points="284,560 350,520 416,536 482,470 548,492 614,420 680,448 746,392 800,410" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+  <polyline points="284,580 350,566 416,572 482,540 548,552 614,516 680,528 746,492 800,500" fill="none" stroke="#818cf8" stroke-width="4" stroke-linecap="round"/>
+  <g stroke="#1e293b"><line x1="284" y1="600" x2="800" y2="600"/><line x1="284" y1="520" x2="800" y2="520"/><line x1="284" y1="440" x2="800" y2="440"/></g>
+  <rect x="858" y="326" width="296" height="300" rx="16" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="884" y="366" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">Recent journal</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="15">
+    <text x="884" y="408" fill="#34d399">GET</text><text x="936" y="408" fill="#cbd5e1">/mock/users/42</text><text x="1096" y="408" fill="#94a3b8">200</text>
+    <text x="884" y="446" fill="#fbbf24">POST</text><text x="936" y="446" fill="#cbd5e1">/mock/payments</text><text x="1096" y="446" fill="#f87171">502</text>
+    <text x="884" y="484" fill="#fbbf24">POST</text><text x="936" y="484" fill="#cbd5e1">/mock/payments</text><text x="1096" y="484" fill="#34d399">200</text>
+    <text x="884" y="522" fill="#818cf8">HOOK</text><text x="936" y="522" fill="#cbd5e1">stripe event</text><text x="1096" y="522" fill="#94a3b8">fwd</text>
+    <text x="884" y="560" fill="#34d399">GET</text><text x="936" y="560" fill="#cbd5e1">/mock/todos</text><text x="1096" y="560" fill="#94a3b8">200</text>
+  </g>
+  <rect x="258" y="652" width="896" height="62" rx="14" fill="#0f2a2e" stroke="#134e4a"/>
+  <text x="284" y="690" font-family="Consolas, Menlo, monospace" font-size="17" fill="#5eead4">curl http://localhost:4340/mock/users/42</text>
+  <text x="884" y="690" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" fill="#94a3b8">Try it &#8594;</text>
+</svg>

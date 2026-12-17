@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="MockHarbor routes UI demo render">
+  <rect width="1200" height="750" fill="#0b1220"/>
+  <rect width="1200" height="54" fill="#0f1e33"/>
+  <circle cx="30" cy="27" r="7" fill="#f87171"/><circle cx="56" cy="27" r="7" fill="#fbbf24"/><circle cx="82" cy="27" r="7" fill="#34d399"/>
+  <rect x="120" y="13" width="520" height="28" rx="14" fill="#1e293b"/>
+  <text x="142" y="32" font-family="Consolas, Menlo, monospace" font-size="15" fill="#94a3b8">localhost:4340/routes &#8212; MockHarbor (demo render)</text>
+  <rect x="0" y="54" width="218" height="696" fill="#0d1626"/>
+  <text x="28" y="108" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="25" font-weight="800" fill="#f8fafc">Mock<tspan fill="#2dd4bf">Harbor</tspan></text>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" fill="#94a3b8">
+    <text x="34" y="165">Dashboard</text>
+    <rect x="16" y="188" width="186" height="42" rx="10" fill="#134e4a"/>
+    <text x="34" y="216" fill="#5eead4" font-weight="700">Routes</text>
+    <text x="34" y="258">Collections</text><text x="34" y="300">Scenarios</text>
+    <text x="34" y="342">Webhooks</text><text x="34" y="384">Journal</text>
+    <text x="34" y="426">Assertions</text><text x="34" y="468">Projects</text>
+    <text x="34" y="510">Settings</text>
+  </g>
+  <text x="258" y="116" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Routes</text>
+  <rect x="1000" y="84" width="154" height="44" rx="12" fill="#0d9488"/>
+  <text x="1032" y="112" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#f0fdfa">+ New route</text>
+  <rect x="258" y="146" width="896" height="46" rx="12" fill="#111c30" stroke="#1e3a4c"/>
+  <text x="282" y="175" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" fill="#64748b">Search method, path, or project&#8230;</text>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <rect x="258" y="216" width="896" height="84" rx="14" fill="#111c30" stroke="#1e3a4c"/>
+    <rect x="282" y="240" width="64" height="34" rx="8" fill="#134e4a"/>
+    <text x="298" y="262" font-size="16" font-weight="800" fill="#5eead4">GET</text>
+    <text x="366" y="252" font-family="Consolas, Menlo, monospace" font-size="19" fill="#f1f5f9">/users/:id</text>
+    <text x="366" y="280" font-size="15" fill="#94a3b8">200 &#183; template &#183; condition: id = 13 &#8594; 404</text>
+    <circle cx="1086" cy="258" r="11" fill="#34d399"/>
+    <rect x="258" y="316" width="896" height="84" rx="14" fill="#111c30" stroke="#1e3a4c"/>
+    <rect x="282" y="340" width="64" height="34" rx="8" fill="#312e81"/>
+    <text x="292" y="362" font-size="16" font-weight="800" fill="#a5b4fc">POST</text>
+    <text x="366" y="352" font-family="Consolas, Menlo, monospace" font-size="19" fill="#f1f5f9">/payments</text>
+    <text x="366" y="380" font-size="15" fill="#94a3b8">scenario: 502, 502, 200 &#183; bearer auth</text>
+    <circle cx="1086" cy="358" r="11" fill="#34d399"/>
+    <rect x="258" y="416" width="896" height="84" rx="14" fill="#111c30" stroke="#1e3a4c"/>
+    <rect x="282" y="440" width="64" height="34" rx="8" fill="#134e4a"/>
+    <text x="298" y="462" font-size="16" font-weight="800" fill="#5eead4">GET</text>
+    <text x="366" y="452" font-family="Consolas, Menlo, monospace" font-size="19" fill="#f1f5f9">/reports/:id</text>
+    <text x="366" y="480" font-size="15" fill="#94a3b8">latency 800ms &#177;400 &#183; error rate 20% &#183; rate limit 5/min</text>
+    <circle cx="1086" cy="458" r="11" fill="#fbbf24"/>
+    <rect x="258" y="516" width="896" height="84" rx="14" fill="#111c30" stroke="#1e3a4c"/>
+    <rect x="282" y="540" width="64" height="34" rx="8" fill="#312e81"/>
+    <text x="292" y="562" font-size="16" font-weight="800" fill="#a5b4fc">POST</text>
+    <text x="366" y="552" font-family="Consolas, Menlo, monospace" font-size="19" fill="#f1f5f9">/graphql</text>
+    <text x="366" y="580" font-size="15" fill="#94a3b8">GraphQL by operation name &#183; GetViewer, ListProjects</text>
+    <circle cx="1086" cy="558" r="11" fill="#34d399"/>
+    <rect x="258" y="616" width="896" height="84" rx="14" fill="#111c30" stroke="#1e3a4c"/>
+    <rect x="282" y="640" width="64" height="34" rx="8" fill="#134e4a"/>
+    <text x="298" y="662" font-size="16" font-weight="800" fill="#5eead4">GET</text>
+    <text x="366" y="652" font-family="Consolas, Menlo, monospace" font-size="19" fill="#f1f5f9">/events</text>
+    <text x="366" y="680" font-size="15" fill="#94a3b8">SSE stream &#183; tick every 1s</text>
+    <circle cx="1086" cy="658" r="11" fill="#34d399"/>
+  </g>
+</svg>

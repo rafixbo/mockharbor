@@ -1,0 +1,17 @@
+services:
+  mockharbor:
+    build: .
+    container_name: mockharbor
+    restart: unless-stopped
+    ports:
+      - "4340:4340"
+    environment:
+      PORT: "4340"
+      HOST: "0.0.0.0"
+      MOCKHARBOR_SEED: "1"
+      MOCKHARBOR_DATA: "/data/mockharbor.json"
+    volumes:
+      - mockharbor-data:/data
+
+volumes:
+  mockharbor-data:

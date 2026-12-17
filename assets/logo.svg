@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="MockHarbor logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#0b1220"/>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="none" stroke="url(#g)" stroke-width="6"/>
+  <!-- angle brackets -->
+  <path d="M62 82 L34 128 L62 174" fill="none" stroke="#2dd4bf" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M194 82 L222 128 L194 174" fill="none" stroke="#818cf8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- anchor -->
+  <g fill="none" stroke="#f0fdfa" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="128" cy="66" r="14"/>
+    <path d="M128 80 L128 186"/>
+    <path d="M96 104 L160 104"/>
+    <path d="M74 146 C74 182 98 202 128 202 C158 202 182 182 182 146"/>
+    <path d="M74 146 L62 166 M74 146 L94 152"/>
+    <path d="M182 146 L194 166 M182 146 L162 152"/>
+  </g>
+  <!-- harbor waves -->
+  <path d="M52 222 q16 -12 32 0 q16 12 32 0 q16 -12 32 0 q16 12 32 0 q12 -9 24 -2" fill="none" stroke="#2dd4bf" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+</svg>
